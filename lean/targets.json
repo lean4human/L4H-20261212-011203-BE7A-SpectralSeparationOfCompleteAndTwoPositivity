@@ -24,6 +24,30 @@
           "value": "判定在二正保迹动力学可以实现某组复生成元特征值时，能否仅凭这些特征值排除完全正保迹动力学。原文进一步追问哪些区分约束可以用弛豫率表达。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and time zero are allowed. Complete positivity includes amplification size one and every larger positive size. Characteristic polynomials retain algebraic multiplicities including repeated zero eigenvalues.",
+        "correspondence": {
+          "conclusion": "An affirmative answer supplies a generator of two-positive trace-preserving dynamics whose complex characteristic polynomial differs from that of every completely positive trace-preserving generator in the same dimension.",
+          "correspondence": "The original spectral question is captured by strict inclusion of the attainable complex eigenvalue multisets in a fixed dimension. The characteristic-polynomial comparison captures precisely this difference because the polynomials are monic and split over the complex numbers.",
+          "definitions": "The paper uses complex matrix endomorphisms, operator exponentials, ordinary matrix trace and positivity of every positive semidefinite input after amplification on an identity tensor factor. The manuscript takes the generator spectrum with algebraic multiplicities.",
+          "hypotheses": "Choose one positive matrix dimension. Run both semigroups at all nonnegative real times and require both to be trace preserving. The witness semigroup must be two-positive and the competing semigroup must be positive under every positive amplification size.",
+          "reviewer": "site-review-OIwd-Ajt8UQRdQTWhx3oG3LPmXfQ1Q0uicLCOOg_aSw",
+          "scope": "The Lean proposition encodes the existence question about full complex generator spectra. The manuscript retains the next conditional question about the form of relaxation rate constraints and explains that an affirmative answer also addresses that question. The common bound from Equation Seven supplies the motivation.",
+          "source_statement": "The first paragraph of the Outlook on page eleven asks whether complete positivity and two-positivity of the dynamics can be distinguished spectrally. It then asks what constraint on relaxation rates could express a distinction."
+        },
+        "dependencies": "The statement uses Mathlib for the matrix and tensor-product operations, continuous endomorphism exponential, matrix trace and positive semidefiniteness, and the characteristic polynomial of a linear endomorphism.",
+        "domains": "The generators are complex-linear endomorphisms of the same square complex matrix algebra. Time is real and nonnegative, and the amplification acts on a matrix algebra indexed by the product of the two finite index types.",
+        "evidence": {
+          "audit_sha256": "e1bcb08440bd72e3013844eee2da3d307e481c441e460b557d70e70d885dec83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "560437ff1d1feb4642f6eafd84e8be9d4cbf7b0cd10c167e0a781752ccbee3a2"
+        },
+        "nonvacuity": "In every positive dimension the zero generator gives a trace-preserving identity semigroup which is completely positive at all nonnegative times. Thus at least one eligible competitor exists in every candidate dimension.",
+        "preparer": "site-publication-dba324198123d2d0c5d22dcd5a9176884f1e8022",
+        "reviewer": "site-review-OIwd-Ajt8UQRdQTWhx3oG3LPmXfQ1Q0uicLCOOg_aSw",
+        "source_sha256": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6",
+        "target_digest": "9645dc2cd6266aa02a3302bed34eb1fa2ede88e669cf0f7daef7aab8518c37c7"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende",
@@ -37,7 +61,7 @@
         "revision": "dba324198123d2d0c5d22dcd5a9176884f1e8022",
         "sha256": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9645dc2cd6266aa02a3302bed34eb1fa2ede88e669cf0f7daef7aab8518c37c7"
     }
   }

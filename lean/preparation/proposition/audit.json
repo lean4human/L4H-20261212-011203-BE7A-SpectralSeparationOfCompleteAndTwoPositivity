@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The scalar matrix algebra in dimension one is included, and the zero-dimensional algebra is excluded.",
+      "clause": "matrix-dimension",
+      "conclusion": "A single positive dimension suffices for the proposed difference between the two sets of attainable spectra.",
+      "definitions": "Square matrices indexed by Fin d over the complex numbers realize the full complex matrix algebra of size d.",
+      "dependencies": "This clause uses Mathlib finite index types, square matrices and complex scalar structure.",
+      "hypotheses": "The positive dimension requirement precedes all the semigroup hypotheses and applies to both generator classes.",
+      "nonvacuity": "Every positive dimension defines a nonempty endomorphism space containing the zero generator.",
+      "quantifiers": "The existence claim ranges over positive natural dimensions, and both candidate generators use the selected dimension.",
+      "scope_and_credit": "The matrix algebra comes from the notation at the start of Section Two, and a common dimension is used in the Outlook comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the exponential is the identity. The two semigroup conditions include this boundary time.",
+      "clause": "operator-exponential",
+      "conclusion": "The exponential is returned as a complex-linear map on the original matrix algebra at each allowed time.",
+      "definitions": "The normed endomorphism ring supplies the exponential of the real scalar multiple of the continuous linear map.",
+      "dependencies": "The encoding uses the continuous endomorphism ring with composition and Mathlib normed-space exponentiation.",
+      "hypotheses": "Finite-dimensional complex matrix spaces allow the linear map to be regarded as a continuous linear endomorphism.",
+      "nonvacuity": "The zero generator gives the identity semigroup at every time and illustrates the normalization.",
+      "quantifiers": "The time parameter ranges over real numbers, and the trace and positivity predicates test every nonnegative time.",
+      "scope_and_credit": "This exponential convention agrees with the definition of the generator class in Theorem Two and the dynamics in the Outlook.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero gives equality for the identity map, and the zero input matrix is included.",
+      "clause": "trace-preservation",
+      "conclusion": "At each allowed time the image and the source matrix must have the same complex-valued trace.",
+      "definitions": "Matrix.trace sums the diagonal entries of the input and of its image under the semigroup map.",
+      "dependencies": "The clause uses the operator exponential already defined in the target and the ordinary Mathlib matrix trace.",
+      "hypotheses": "Each class must satisfy this trace predicate, with arbitrary complex matrix input and no positivity restriction on that input.",
+      "nonvacuity": "The identity semigroup preserves the trace of every complex matrix in each positive dimension.",
+      "quantifiers": "For every nonnegative real time the matrix trace equality is tested against every complex input matrix.",
+      "scope_and_credit": "Page four defines trace preservation on all inputs, and Theorem Two imposes it on the exponential semigroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input is positive semidefinite and stays zero, while at time zero the amplification is the identity.",
+      "clause": "tensor-amplification",
+      "conclusion": "The amplified map must send that input to a positive semidefinite matrix in the same product-indexed matrix algebra.",
+      "definitions": "The tensor-product matrix-unit basis and paired row and column reindexing identify the tensor algebra with matrices of size k times d.",
+      "dependencies": "The construction uses TensorProduct.map, the tensor-product basis, matrix reindexing and Mathlib positive semidefiniteness.",
+      "hypotheses": "The positivity implication assumes a positive semidefinite input. The right tensor factor carries the original semigroup map.",
+      "nonvacuity": "The identity semigroup meets the positive semidefiniteness implication at every amplification size.",
+      "quantifiers": "The predicate tests all product-indexed matrices at each nonnegative time for the selected amplification size.",
+      "scope_and_credit": "Section Two on pages three and four supplies the positive semidefinite and positive map definitions and the tensor amplification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size one is included in complete positivity, size zero is excluded there, and size two is among those tested.",
+      "clause": "two-and-complete-positivity",
+      "conclusion": "The completely positive generators form a subclass of the two-positive generators at any one dimension.",
+      "definitions": "The two positivity levels reuse the same tensor amplification and the same test on all positive semidefinite inputs.",
+      "dependencies": "The clause reuses the positivity and trace preservation predicates of the frozen target.",
+      "hypotheses": "Both the witness and the candidate competitor are trace preserving for every nonnegative time as well as satisfying their required positivity condition.",
+      "nonvacuity": "The zero generator is an allowed completely positive competitor, so the universal competitor condition has a nonempty domain.",
+      "quantifiers": "The witness satisfies the predicate at size two. Every competitor must satisfy it at every positive natural amplification size.",
+      "scope_and_credit": "Page three defines the positivity levels. Theorem Two and the Outlook specify the semigroup and comparison context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison uses the same dimension on both sides and also applies if eigenvalues coincide at some roots but have different multiplicities.",
+      "clause": "complex-spectral-separation",
+      "conclusion": "The target compares the generator characteristic polynomials by inequality. Complete positivity implies two-positivity, so inequality of attainable spectral sets has this existential direction.",
+      "definitions": "The monic characteristic polynomial over the complex numbers determines the multiset of eigenvalues with algebraic multiplicities.",
+      "dependencies": "The comparison uses Mathlib characteristic polynomials of finite-dimensional endomorphisms over the complex numbers.",
+      "hypotheses": "The witness generates two-positive trace-preserving dynamics and each tested competitor generates completely positive trace-preserving dynamics.",
+      "nonvacuity": "Complete positivity is realized by the zero generator, so the witness has an actual class of possible matching spectra to exclude.",
+      "quantifiers": "For one positive dimension there must exist a witness generator whose spectrum differs from that of every eligible generator on the same algebra.",
+      "scope_and_credit": "The first question of the Outlook is from the four named paper authors. The next question about relaxation rates is conditional and remains in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots and generators that are not diagonalizable are both covered by the characteristic polynomial.",
+      "clause": "algebraic-multiplicity",
+      "conclusion": "Equality of characteristic polynomials is exactly equality of the two complex eigenvalue multisets under this convention.",
+      "definitions": "Over the complex numbers the roots of the monic characteristic polynomial are the eigenvalues counted with algebraic multiplicity.",
+      "dependencies": "This uses finite dimensionality and the splitting of complex polynomials, with the comparison expressed by Mathlib charpoly.",
+      "hypotheses": "The complex matrix algebra of size d has vector space dimension equal to the square of d for both generators.",
+      "nonvacuity": "For example, the zero generator has a full eigenvalue multiset all of whose entries are zero.",
+      "quantifiers": "The same eigenvalue counting convention applies to every admissible competitor and to the witness within the selected dimension.",
+      "scope_and_credit": "Pages three through six use generator eigenvalues to express the trace and relaxation rates. The manuscript makes multiplicity explicit for the spectral comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "560437ff1d1feb4642f6eafd84e8be9d4cbf7b0cd10c167e0a781752ccbee3a2",
+  "repository": "lean4human/L4H-20261212-011203-BE7A-SpectralSeparationOfCompleteAndTwoPositivity",
+  "reviewer_operation": "site-review-OIwd-Ajt8UQRdQTWhx3oG3LPmXfQ1Q0uicLCOOg_aSw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the question fixed in Lean and its hypotheses. They cover a positive common matrix dimension, complex linearity, continuous-time exponential dynamics, trace preservation, tensor-amplified positivity, the two positivity levels and separation of the full generator spectra counted with multiplicity. The first question on page eleven is independently answerable as a yes-or-no proposition. The manuscript explicitly retains the next conditional question about relaxation rates outside the formal target. It gives the rate projection and the direction of a distinguishing constraint in prose, and identifies Equation Seven as a shared established bound. Credit follows the four named authors of the fixed arXiv version.",
+  "source_digest": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6",
+  "target_id": "proposition"
+}

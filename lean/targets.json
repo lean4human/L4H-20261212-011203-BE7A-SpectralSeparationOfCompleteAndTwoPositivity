@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011203-BE7A-SpectralSeparationOfCompleteAndTwoPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In some fixed matrix dimension, is there a spectrum realized by the generator of a two-positive trace-preserving semigroup that no generator of a completely positive trace-preserving semigroup in the same dimension can realize? Equivalently, are the two classes of attainable generator spectra different in some dimension?\n\nIf they differ, what form can a distinguishing constraint on the relaxation rates take? Give an explicit constraint on the multiset of rates $\\{\\!\\{-\\operatorname{Re}\\lambda_j\\}\\!\\}_{j=1}^{d^2}$ that holds for the completely positive class and is violated by a two-positive example in the same dimension, or show that passing to the rates removes the distinction. The shared bound $\\Gamma_j\\leq \\frac{1}{d}\\sum_{\\ell=1}^{d^2}\\Gamma_\\ell$ is already known for both classes. The Lean target fixes the existence of a distinction at the level of the complex generator spectra. A positive answer also calls for addressing the question about the form of rate constraints.",
+          "title": "Can generator spectra distinguish complete positivity from two-positivity?",
+          "value": "Determines whether complex generator eigenvalues can rule out completely positive trace-preserving dynamics when two-positive trace-preserving dynamics can realize them. The conditional follow-up asks which distinguishing constraints can be expressed using the relaxation rates."
+        },
+        "zh": {
+          "statement": "是否存在一个矩阵维数，使某个二正保迹半群的生成元具有同一维数下任何完全正保迹半群的生成元都无法实现的谱？等价地，两类生成元在某个维数下可实现的谱集合是否不同？\n\n若两类谱集合不同，能够区分它们的弛豫率约束会是什么形式？请给出一个对完全正类成立、却被同维数的二正例子违反的显式弛豫率多重集 $\\{\\!\\{-\\operatorname{Re}\\lambda_j\\}\\!\\}_{j=1}^{d^2}$ 约束，或证明取弛豫率后不再有此差别。已知两类都满足界 $\\Gamma_j\\leq \\frac{1}{d}\\sum_{\\ell=1}^{d^2}\\Gamma_\\ell$。Lean 目标固定在复生成元谱层面判定区分是否存在。若回答肯定，还需说明弛豫率约束的形式。",
+          "title": "能否根据生成元的谱区分完全正性与二正性？",
+          "value": "判定在二正保迹动力学可以实现某组复生成元特征值时，能否仅凭这些特征值排除完全正保迹动力学。原文进一步追问哪些区分约束可以用弛豫率表达。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende",
+          "Dariusz Chruściński",
+          "Gen Kimura",
+          "Paolo Muratore-Ginanneschi"
+        ],
+        "locator": "Section Three, Outlook, page eleven, the two questions in the first paragraph after the discussion of Equation Seven.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the spectral question together. Their second theorem establishes the shared relaxation-rate bound for two-positive trace-preserving dynamics. They credit the proof for completely positive dynamics to Paolo Muratore-Ginanneschi, Gen Kimura and Dariusz Chruściński, and the attainment example to Dariusz Chruściński, Gen Kimura, Andrzej Kossakowski and Yasuhito Shishido.",
+        "revision": "dba324198123d2d0c5d22dcd5a9176884f1e8022",
+        "sha256": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6"
+      },
+      "state": "preparing",
+      "target_digest": "9645dc2cd6266aa02a3302bed34eb1fa2ede88e669cf0f7daef7aab8518c37c7"
+    }
+  }
 }

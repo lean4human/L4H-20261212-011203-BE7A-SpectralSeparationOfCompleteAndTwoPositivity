@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, work with complex-linear endomorphisms $L$ of $M_d(\\mathbb C)$.",
+      "id": "matrix-dimension",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ d : ℕ, 0 < d ∧\n    let M := Matrix (Fin d) (Fin d) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The semigroup consists of the operator exponentials $e^{tL}$ for all real $t\\geq 0$.",
+      "id": "operator-exponential",
+      "lean_fragment": "    let operatorExp (L : M →ₗ[ℂ] M) (t : ℝ) : M →ₗ[ℂ] M :=\n      letI : NormedRing (M →L[ℂ] M) := ContinuousLinearMap.toNormedRing\n      (NormedSpace.exp (t • L.toContinuousLinearMap)).toLinearMap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Trace preservation means $\\operatorname{tr}(e^{tL}(X))=\\operatorname{tr}(X)$ for every $X\\in M_d(\\mathbb C)$ and every such $t$.",
+      "id": "trace-preservation",
+      "lean_fragment": "    let tracePreserving (L : M →ₗ[ℂ] M) : Prop :=\n      ∀ (t : ℝ), 0 ≤ t → ∀ X : M, Matrix.trace (operatorExp L t X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each amplification size $k$, a map $\\Phi$ is $k$-positive when $\\operatorname{id}_{M_k(\\mathbb C)}\\otimes\\Phi$ sends every positive semidefinite input to a positive semidefinite output.",
+      "id": "tensor-amplification",
+      "lean_fragment": "    let amplify (k : ℕ) (Φ : M →ₗ[ℂ] M) :\n        Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ →ₗ[ℂ]\n          Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ :=\n      let basis := Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin k) (Fin k))\n        (Matrix.stdBasis ℂ (Fin d) (Fin d))\n      let coeffs := LinearMap.toMatrix basis basis\n        (TensorProduct.map\n          (LinearMap.id : Matrix (Fin k) (Fin k) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ) Φ)\n      let reindex := Equiv.prodProdProdComm (Fin k) (Fin k) (Fin d) (Fin d)\n      let matrixBasis := Matrix.stdBasis ℂ (Fin k × Fin d) (Fin k × Fin d)\n      Matrix.toLin matrixBasis matrixBasis (Matrix.reindex reindex reindex coeffs)\n    let tracePreserving (L : M →ₗ[ℂ] M) : Prop :=\n      ∀ (t : ℝ), 0 ≤ t → ∀ X : M, Matrix.trace (operatorExp L t X) = Matrix.trace X\n    let semigroupPositive (k : ℕ) (L : M →ₗ[ℂ] M) : Prop :=\n      ∀ (t : ℝ), 0 ≤ t → ∀ X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ,\n        X.PosSemidef → (amplify k (operatorExp L t) X).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two-positivity uses $k=2$, and complete positivity requires this for every positive integer $k$. The respective condition must hold for every map in the semigroup.",
+      "id": "two-and-complete-positivity",
+      "lean_fragment": "    ∃ L : M →ₗ[ℂ] M,\n      tracePreserving L ∧ semigroupPositive 2 L ∧\n        ∀ K : M →ₗ[ℂ] M,\n          tracePreserving K → (∀ k : ℕ, 0 < k → semigroupPositive k K) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In some fixed matrix dimension, is there a spectrum realized by the generator of a two-positive trace-preserving semigroup that no generator of a completely positive trace-preserving semigroup in the same dimension can realize? Equivalently, are the two classes of attainable generator spectra different in some dimension?",
+      "id": "complex-spectral-separation",
+      "lean_fragment": "    ∃ L : M →ₗ[ℂ] M,\n      tracePreserving L ∧ semigroupPositive 2 L ∧\n        ∀ K : M →ₗ[ℂ] M,\n          tracePreserving K → (∀ k : ℕ, 0 < k → semigroupPositive k K) →\n            K.charpoly ≠ L.charpoly",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each generator spectrum consists of its $d^2$ complex eigenvalues counted with algebraic multiplicity.",
+      "id": "algebraic-multiplicity",
+      "lean_fragment": "        ∀ K : M →ₗ[ℂ] M,\n          tracePreserving K → (∀ k : ℕ, 0 < k → semigroupPositive k K) →\n            K.charpoly ≠ L.charpoly",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dba324198123d2d0c5d22dcd5a9176884f1e8022",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether a two-positive trace-preserving semigroup generator has a complex eigenvalue multiset that no completely positive trace-preserving semigroup generator of the same dimension can realize. The conditional follow-up in the statement asks whether the negative real parts of those eigenvalues preserve the distinction and what constraint would express it.",
+      "credit": "Frederik vom Ende, Dariusz Chruściński, Gen Kimura and Paolo Muratore-Ginanneschi posed both questions in the first paragraph of the Outlook. Their second theorem gives the shared bound. Paolo Muratore-Ginanneschi, Gen Kimura and Dariusz Chruściński had proved the bound in the completely positive case. The paper cites Dariusz Chruściński, Gen Kimura, Andrzej Kossakowski and Yasuhito Shishido for attainment in that case.",
+      "motivation": "The known relaxation rate bound holds for both two-positive and completely positive trace-preserving semigroups. The Outlook asks whether the complex eigenvalues of their generators can still distinguish the two classes in a common matrix dimension.",
+      "statement": "In some fixed matrix dimension, is there a spectrum realized by the generator of a two-positive trace-preserving semigroup that no generator of a completely positive trace-preserving semigroup in the same dimension can realize? Equivalently, are the two classes of attainable generator spectra different in some dimension?\n\nIf they differ, what form can a distinguishing constraint on the relaxation rates take? Give an explicit constraint on the multiset of rates $\\{\\!\\{-\\operatorname{Re}\\lambda_j\\}\\!\\}_{j=1}^{d^2}$ that holds for the completely positive class and is violated by a two-positive example in the same dimension, or show that passing to the rates removes the distinction. The shared bound $\\Gamma_j\\leq \\frac{1}{d}\\sum_{\\ell=1}^{d^2}\\Gamma_\\ell$ is already known for both classes. The Lean target fixes the existence of a distinction at the level of the complex generator spectra. A positive answer also calls for addressing the question about the form of rate constraints.",
+      "title": "Can generator spectra distinguish complete positivity from two-positivity?"
+    },
+    "zh": {
+      "contribution": "冻结命题询问是否有一个二正保迹半群的生成元，其复特征值多重集无法由同维数的任何完全正保迹半群生成元实现。题面保留原文的条件性追问，取各特征值实部的相反数后能否保持区分，以及何种弛豫率约束能表达这种区分。",
+      "credit": "Frederik vom Ende、Dariusz Chruściński、Gen Kimura 和 Paolo Muratore-Ginanneschi 在展望首段共同提出两问。四位作者的第二个定理给出共有上界。完全正情形的先前证明归于 Paolo Muratore-Ginanneschi、Gen Kimura 和 Dariusz Chruściński。论文将该情形的达界例归于 Dariusz Chruściński、Gen Kimura、Andrzej Kossakowski 和 Yasuhito Shishido。",
+      "motivation": "二正与完全正的保迹半群都满足已知的弛豫率上界。展望首段追问，能否在同一矩阵维数下仅凭生成元的复特征值区分两类半群。",
+      "statement": "是否存在一个矩阵维数，使某个二正保迹半群的生成元具有同一维数下任何完全正保迹半群的生成元都无法实现的谱？等价地，两类生成元在某个维数下可实现的谱集合是否不同？\n\n若两类谱集合不同，能够区分它们的弛豫率约束会是什么形式？请给出一个对完全正类成立、却被同维数的二正例子违反的显式弛豫率多重集 $\\{\\!\\{-\\operatorname{Re}\\lambda_j\\}\\!\\}_{j=1}^{d^2}$ 约束，或证明取弛豫率后不再有此差别。已知两类都满足界 $\\Gamma_j\\leq \\frac{1}{d}\\sum_{\\ell=1}^{d^2}\\Gamma_\\ell$。Lean 目标固定在复生成元谱层面判定区分是否存在。若回答肯定，还需说明弛豫率约束的形式。",
+      "title": "能否根据生成元的谱区分完全正性与二正性？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011203-BE7A-SpectralSeparationOfCompleteAndTwoPositivity",
+  "review_scope": {
+    "boundary_cases": "Dimension one and time zero are allowed. Complete positivity includes amplification size one and every larger positive size. Characteristic polynomials retain algebraic multiplicities including repeated zero eigenvalues.",
+    "correspondence": {
+      "conclusion": "An affirmative answer supplies a generator of two-positive trace-preserving dynamics whose complex characteristic polynomial differs from that of every completely positive trace-preserving generator in the same dimension.",
+      "correspondence": "The original spectral question is captured by strict inclusion of the attainable complex eigenvalue multisets in a fixed dimension. The characteristic-polynomial comparison captures precisely this difference because the polynomials are monic and split over the complex numbers.",
+      "definitions": "The paper uses complex matrix endomorphisms, operator exponentials, ordinary matrix trace and positivity of every positive semidefinite input after amplification on an identity tensor factor. The manuscript takes the generator spectrum with algebraic multiplicities.",
+      "hypotheses": "Choose one positive matrix dimension. Run both semigroups at all nonnegative real times and require both to be trace preserving. The witness semigroup must be two-positive and the competing semigroup must be positive under every positive amplification size.",
+      "reviewer": "site-review-OIwd-Ajt8UQRdQTWhx3oG3LPmXfQ1Q0uicLCOOg_aSw",
+      "scope": "The Lean proposition encodes the existence question about full complex generator spectra. The manuscript retains the next conditional question about the form of relaxation rate constraints and explains that an affirmative answer also addresses that question. The common bound from Equation Seven supplies the motivation.",
+      "source_statement": "The first paragraph of the Outlook on page eleven asks whether complete positivity and two-positivity of the dynamics can be distinguished spectrally. It then asks what constraint on relaxation rates could express a distinction."
+    },
+    "dependencies": "The statement uses Mathlib for the matrix and tensor-product operations, continuous endomorphism exponential, matrix trace and positive semidefiniteness, and the characteristic polynomial of a linear endomorphism.",
+    "domains": "The generators are complex-linear endomorphisms of the same square complex matrix algebra. Time is real and nonnegative, and the amplification acts on a matrix algebra indexed by the product of the two finite index types.",
+    "nonvacuity": "In every positive dimension the zero generator gives a trace-preserving identity semigroup which is completely positive at all nonnegative times. Thus at least one eligible competitor exists in every candidate dimension.",
+    "preparer": "site-publication-dba324198123d2d0c5d22dcd5a9176884f1e8022",
+    "reviewer": "site-review-OIwd-Ajt8UQRdQTWhx3oG3LPmXfQ1Q0uicLCOOg_aSw",
+    "source_sha256": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6",
+    "target_digest": "9645dc2cd6266aa02a3302bed34eb1fa2ede88e669cf0f7daef7aab8518c37c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende",
+      "Dariusz Chruściński",
+      "Gen Kimura",
+      "Paolo Muratore-Ginanneschi"
+    ],
+    "locator": "Section Three, Outlook, page eleven, the two questions in the first paragraph after the discussion of Equation Seven.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the spectral question together. Their second theorem establishes the shared relaxation-rate bound for two-positive trace-preserving dynamics. They credit the proof for completely positive dynamics to Paolo Muratore-Ginanneschi, Gen Kimura and Dariusz Chruściński, and the attainment example to Dariusz Chruściński, Gen Kimura, Andrzej Kossakowski and Yasuhito Shishido.",
+    "revision": "dba324198123d2d0c5d22dcd5a9176884f1e8022",
+    "sha256": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6"
+  },
+  "source_digest": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6",
+  "sources": {
+    "README.md": {
+      "sha256": "7901e90835895fd6cf3b9b5bae5688a940bf5214ecf4e2a9ea53ec3233614fb6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop :=\n  ∃ d : ℕ, 0 < d ∧\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let operatorExp (L : M →ₗ[ℂ] M) (t : ℝ) : M →ₗ[ℂ] M :=\n      letI : NormedRing (M →L[ℂ] M) := ContinuousLinearMap.toNormedRing\n      (NormedSpace.exp (t • L.toContinuousLinearMap)).toLinearMap\n    let amplify (k : ℕ) (Φ : M →ₗ[ℂ] M) :\n        Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ →ₗ[ℂ]\n          Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ :=\n      let basis := Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin k) (Fin k))\n        (Matrix.stdBasis ℂ (Fin d) (Fin d))\n      let coeffs := LinearMap.toMatrix basis basis\n        (TensorProduct.map\n          (LinearMap.id : Matrix (Fin k) (Fin k) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ) Φ)\n      let reindex := Equiv.prodProdProdComm (Fin k) (Fin k) (Fin d) (Fin d)\n      let matrixBasis := Matrix.stdBasis ℂ (Fin k × Fin d) (Fin k × Fin d)\n      Matrix.toLin matrixBasis matrixBasis (Matrix.reindex reindex reindex coeffs)\n    let tracePreserving (L : M →ₗ[ℂ] M) : Prop :=\n      ∀ (t : ℝ), 0 ≤ t → ∀ X : M, Matrix.trace (operatorExp L t X) = Matrix.trace X\n    let semigroupPositive (k : ℕ) (L : M →ₗ[ℂ] M) : Prop :=\n      ∀ (t : ℝ), 0 ≤ t → ∀ X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ,\n        X.PosSemidef → (amplify k (operatorExp L t) X).PosSemidef\n    ∃ L : M →ₗ[ℂ] M,\n      tracePreserving L ∧ semigroupPositive 2 L ∧\n        ∀ K : M →ₗ[ℂ] M,\n          tracePreserving K → (∀ k : ℕ, 0 < k → semigroupPositive k K) →\n            K.charpoly ≠ L.charpoly\n",
+    "state": "preparing",
+    "target_digest": "9645dc2cd6266aa02a3302bed34eb1fa2ede88e669cf0f7daef7aab8518c37c7"
+  },
+  "target_id": "proposition"
+}
